@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: contrastsafe
+    runtime: python
+    plan: free
+    buildCommand: pip install -e .
+    startCommand: uvicorn contrastsafe.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /

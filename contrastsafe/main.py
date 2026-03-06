@@ -13,8 +13,10 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 async def root():
     return FileResponse(os.path.join(static_dir, "index.html"))
 
+PORT = int(os.environ.get("PORT", 8900))
+
 def run():
-    uvicorn.run("contrastsafe.main:app", host="0.0.0.0", port=8900, reload=True)
+    uvicorn.run("contrastsafe.main:app", host="0.0.0.0", port=PORT, reload=False)
 
 if __name__ == "__main__":
     run()
